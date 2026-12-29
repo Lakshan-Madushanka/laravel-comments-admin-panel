@@ -2,13 +2,12 @@
 
 namespace LakM\CommentsAdminPanel\Livewire\Admin;
 
-use Filament\Forms\ComponentContainer;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Schema;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -18,7 +17,7 @@ use Livewire\Component;
 use Mews\Purifier\Facades\Purifier;
 
 /**
- * @property ComponentContainer $form
+ * @property Schema $form
  */
 class CommentForm extends Component implements HasForms
 {
@@ -39,10 +38,10 @@ class CommentForm extends Component implements HasForms
         $this->modelName = str($modelName)->singular()->studly();
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Toggle::make('approved')
                     ->required(),
                 RichEditor::make('text')
