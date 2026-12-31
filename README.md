@@ -34,12 +34,12 @@ Commenter Admin Panel is the companion package for [Commenter](https://github.co
 
 ### Highlights
 
-- **Model dashboard** — displays every tracked commentable model with its total comments, guest mode, approval requirement, comment limits, and reply setting.
-- **Comment moderation** — browse, search, filter, and sort comments; toggle approval inline; edit comment text; and delete comments.
-- **Reply management** — review replies, toggle approval, edit reply content, and delete replies.
-- **Rich-text editing** — edit comments and replies with a Filament rich-text editor and an approval toggle.
-- **Automatic model discovery** — tracks models in `app/Models` that implement `CommentableContract`, or use an explicit list instead.
-- **Configurable and publishable** — customize routes, middleware, views, and assets to fit your application.
+- 📊 **Model dashboard** — displays every tracked commentable model with its total comments, guest mode, approval requirement, comment limits, and reply setting.
+- 💬 **Comment moderation** — browse, search, filter, and sort comments; toggle approval inline; edit comment text; and delete comments.
+- 🗨️ **Reply management** — review replies, toggle approval, edit reply content, and delete replies.
+- ✏️ **Rich-text editing** — edit comments and replies with a Filament rich-text editor and an approval toggle.
+- 🔍 **Automatic model discovery** — tracks models in `app/Models` that implement `CommentableContract`, or use an explicit list instead.
+- ⚙️ **Configurable and publishable** — customize routes, middleware, views, and assets to fit your application.
 
 ### Screenshots
 
