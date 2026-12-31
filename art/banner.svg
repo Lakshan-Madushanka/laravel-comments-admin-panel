@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480">
+    <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#090D16" />
+            <stop offset="100%" stop-color="#111827" />
+        </linearGradient>
+
+        <radialGradient id="glowLeft" cx="15%" cy="20%" r="55%">
+            <stop offset="0%" stop-color="#FF2D20" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#FF2D20" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="glowRight" cx="85%" cy="80%" r="55%">
+            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="topBar" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FF2D20" />
+            <stop offset="50%" stop-color="#F59E0B" />
+            <stop offset="100%" stop-color="#FB7185" />
+        </linearGradient>
+    </defs>
+
+    <!-- Canvas -->
+    <rect width="1200" height="480" rx="20" fill="url(#bg)" />
+    <rect width="1200" height="480" rx="20" fill="url(#glowLeft)" />
+    <rect width="1200" height="480" rx="20" fill="url(#glowRight)" />
+    <rect x="1" y="1" width="1198" height="478" rx="19" fill="none" stroke="#1E293B" stroke-width="2" />
+    <rect x="440" y="0" width="320" height="4" rx="2" fill="url(#topBar)" />
+
+    <!-- Package Badge -->
+    <rect x="425" y="56" width="350" height="34" rx="17" fill="#1E293B" stroke="#334155" stroke-width="1" />
+    <text x="600" y="78" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">lakm/laravel-comments-admin-panel</text>
+
+    <!-- Title -->
+    <text x="600" y="164" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="60" font-weight="800" letter-spacing="-1">Commenter Admin Panel</text>
+
+    <!-- Subtitle -->
+    <text x="600" y="214" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22" font-weight="400">
+        Manage comments effortlessly with a Filament-powered dashboard &amp; editor.
+    </text>
+
+    <!-- Feature Pills -->
+    <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="600">
+        <rect x="108" y="262" width="196" height="40" rx="10" fill="#111C33" stroke="#334155" />
+        <text x="206" y="287" text-anchor="middle" fill="#E2E8F0">Dashboard &amp; Edit UI</text>
+
+        <rect x="320" y="262" width="140" height="40" rx="10" fill="#111C33" stroke="#334155" />
+        <text x="390" y="287" text-anchor="middle" fill="#38BDF8">Livewire v4</text>
+
+        <rect x="476" y="262" width="140" height="40" rx="10" fill="#111C33" stroke="#334155" />
+        <text x="546" y="287" text-anchor="middle" fill="#FBBF24">Filament v5</text>
+
+        <rect x="632" y="262" width="214" height="40" rx="10" fill="#111C33" stroke="#334155" />
+        <text x="739" y="287" text-anchor="middle" fill="#34D399">Auto Model Discovery</text>
+
+        <rect x="862" y="262" width="230" height="40" rx="10" fill="#111C33" stroke="#334155" />
+        <text x="977" y="287" text-anchor="middle" fill="#FB7185">PHP 8.3+ • Laravel 11–13</text>
+    </g>
+
+    <!-- Install Command -->
+    <rect x="270" y="346" width="660" height="52" rx="12" fill="#050811" stroke="#334155" stroke-width="1.5" />
+    <text x="600" y="378" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">
+        <tspan fill="#F59E0B" font-weight="700">$ </tspan>
+        <tspan fill="#F8FAFC">composer require lakm/laravel-comments-admin-panel -W</tspan>
+    </text>
+
+    <!-- Footer Note -->
+    <text x="600" y="440" text-anchor="middle" fill="#64748B" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14">
+        MIT License  •  Companion package for lakm/laravel-comments
+    </text>
+</svg>
