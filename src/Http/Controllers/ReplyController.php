@@ -16,23 +16,35 @@ class ReplyController extends Controller
 {
     use ResolvesAdminRecords;
 
-    public function index(string $modelName, mixed $modelId, Comment $comment): View
+    public function index(Request $request, string $modelName, mixed $modelId, Comment $comment): View
     {
         $record = $this->resolveCommentable($modelName, $modelId);
         $this->ensureCommentBelongsTo($comment, $record);
 
-        $replies = $comment->replies()
+        $sort = match ($request->query('sort')) {
+            'reactions', 'created_at' => $request->query('sort'),
+            default => 'created_at',
+        };
+        $direction = $request->query('direction') === 'asc' ? 'asc' : 'desc';
+
+        $query = $comment->replies()
             ->with('commenter')
-            ->withCount('reactions')
-            ->latest()
-            ->get();
+            ->withCount('reactions');
+
+        if ($sort === 'reactions') {
+            $query->orderBy('reactions_count', $direction)->orderBy('id');
+        } else {
+            $query->orderBy('created_at', $direction)->orderBy('id');
+        }
 
         return view('comments-admin-panel::admin.replies.index', [
             'modelKey' => $modelName,
             'modelLabel' => CommentableModels::labelFor($record::class),
             'record' => $record,
             'comment' => $comment,
-            'replies' => $replies,
+            'replies' => $query->get(),
+            'sort' => $sort,
+            'direction' => $direction,
         ]);
     }
 

@@ -3,6 +3,22 @@
 
     $recordTitle = $record->title ?? $record->name ?? 'Record #'.$record->getKey();
     $hasFilters = $search !== '' || $status !== 'all';
+    $activeSort = in_array($sort ?? 'created_at', ['replies', 'reactions', 'created_at'], true) ? ($sort ?? 'created_at') : 'created_at';
+    $sortDirection = ($direction ?? 'desc') === 'asc' ? 'asc' : 'desc';
+    $filterParams = array_filter([
+        'modelName' => $modelKey,
+        'id' => $record->getKey(),
+        'q' => $search !== '' ? $search : null,
+        'status' => $status !== 'all' ? $status : null,
+    ], static fn ($value) => $value !== null);
+    $sortUrl = static function (string $column) use ($filterParams, $activeSort, $sortDirection): string {
+        $nextDirection = ($activeSort === $column && $sortDirection === 'desc') ? 'asc' : 'desc';
+
+        return route('admin.models.comments.show', array_merge($filterParams, [
+            'sort' => $column,
+            'direction' => $nextDirection,
+        ]));
+    };
 @endphp
 
 <x-comments-admin-panel::layouts.admin :title="'Comments · '.$recordTitle">
@@ -48,6 +64,10 @@
         action="{{ route('admin.models.comments.show', ['modelName' => $modelKey, 'id' => $record->getKey()]) }}"
         class="mb-6 flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
     >
+        @if ($activeSort !== null)
+            <input type="hidden" name="sort" value="{{ $activeSort }}">
+            <input type="hidden" name="direction" value="{{ $sortDirection }}">
+        @endif
         <div class="min-w-52 flex-1">
             <label for="q" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Search text</label>
             <div class="relative mt-1.5">
@@ -103,9 +123,88 @@
                         <tr>
                             <th scope="col" class="px-5 py-3.5 font-semibold">Comment</th>
                             <th scope="col" class="px-4 py-3.5 font-semibold">Author</th>
-                            <th scope="col" class="px-4 py-3.5 font-semibold">Stats</th>
+                            <th
+                                scope="col"
+                                class="px-4 py-3.5 font-semibold"
+                                @if (in_array($activeSort, ['replies', 'reactions'], true))
+                                    aria-sort="{{ $sortDirection === 'asc' ? 'ascending' : 'descending' }}"
+                                @endif
+                            >
+                                <div class="flex flex-col gap-1">
+                                    <span>Stats</span>
+                                    <div class="flex items-center gap-2 text-[10px] font-medium normal-case tracking-normal">
+                                        <a
+                                            href="{{ $sortUrl('replies') }}"
+                                            @class([
+                                                'inline-flex items-center gap-0.5 transition hover:text-slate-900',
+                                                'font-semibold text-slate-900' => $activeSort === 'replies',
+                                                'text-slate-500' => $activeSort !== 'replies',
+                                            ])
+                                            title="Sort by replies count ({{ $activeSort === 'replies' && $sortDirection === 'desc' ? 'ascending' : 'descending' }})"
+                                        >
+                                            <span>Replies</span>
+                                            @if ($activeSort === 'replies')
+                                                <svg class="size-3 text-slate-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                                    @if ($sortDirection === 'asc')
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                                                    @else
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                                    @endif
+                                                </svg>
+                                            @endif
+                                        </a>
+                                        <span class="text-slate-300" aria-hidden="true">·</span>
+                                        <a
+                                            href="{{ $sortUrl('reactions') }}"
+                                            @class([
+                                                'inline-flex items-center gap-0.5 transition hover:text-slate-900',
+                                                'font-semibold text-slate-900' => $activeSort === 'reactions',
+                                                'text-slate-500' => $activeSort !== 'reactions',
+                                            ])
+                                            title="Sort by reactions count ({{ $activeSort === 'reactions' && $sortDirection === 'desc' ? 'ascending' : 'descending' }})"
+                                        >
+                                            <span>Reactions</span>
+                                            @if ($activeSort === 'reactions')
+                                                <svg class="size-3 text-slate-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                                    @if ($sortDirection === 'asc')
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                                                    @else
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                                    @endif
+                                                </svg>
+                                            @endif
+                                        </a>
+                                    </div>
+                                </div>
+                            </th>
                             <th scope="col" class="px-4 py-3.5 font-semibold">Status</th>
-                            <th scope="col" class="px-4 py-3.5 font-semibold">Created</th>
+                            <th
+                                scope="col"
+                                class="px-4 py-3.5 font-semibold"
+                                @if ($activeSort === 'created_at')
+                                    aria-sort="{{ $sortDirection === 'asc' ? 'ascending' : 'descending' }}"
+                                @endif
+                            >
+                                <a
+                                    href="{{ $sortUrl('created_at') }}"
+                                    @class([
+                                        'inline-flex items-center gap-1 transition hover:text-slate-900',
+                                        'text-slate-900' => $activeSort === 'created_at',
+                                    ])
+                                    title="Sort by created date ({{ $activeSort === 'created_at' && $sortDirection === 'desc' ? 'ascending' : 'descending' }})"
+                                >
+                                    <span>Created</span>
+                                    @if ($activeSort === 'created_at')
+                                        <svg class="size-3.5 text-slate-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                            @if ($sortDirection === 'asc')
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                                            @else
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                            @endif
+                                        </svg>
+                                    @endif
+                                </a>
+                            </th>
                             <th scope="col" class="px-5 py-3.5 text-right font-semibold">Actions</th>
                         </tr>
                     </thead>

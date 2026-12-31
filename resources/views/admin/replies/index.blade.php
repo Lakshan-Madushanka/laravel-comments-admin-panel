@@ -2,6 +2,19 @@
     use Illuminate\Support\Str;
 
     $recordTitle = $record->title ?? $record->name ?? 'Record #'.$record->getKey();
+    $activeSort = in_array($sort ?? 'created_at', ['reactions', 'created_at'], true) ? ($sort ?? 'created_at') : 'created_at';
+    $sortDirection = ($direction ?? 'desc') === 'asc' ? 'asc' : 'desc';
+    $sortUrl = static function (string $column) use ($modelKey, $record, $comment, $activeSort, $sortDirection): string {
+        $nextDirection = ($activeSort === $column && $sortDirection === 'desc') ? 'asc' : 'desc';
+
+        return route('admin.comments.replies.index', [
+            'modelName' => $modelKey,
+            'modelId' => $record->getKey(),
+            'comment' => $comment->getKey(),
+            'sort' => $column,
+            'direction' => $nextDirection,
+        ]);
+    };
 @endphp
 
 <x-comments-admin-panel::layouts.admin :title="'Replies · '.$recordTitle">
@@ -37,8 +50,67 @@
                             <th scope="col" class="px-4 py-3 font-semibold">ID</th>
                             <th scope="col" class="px-4 py-3 font-semibold">Reply</th>
                             <th scope="col" class="px-4 py-3 font-semibold">Author</th>
+                            <th
+                                scope="col"
+                                class="px-4 py-3 font-semibold"
+                                @if ($activeSort === 'reactions')
+                                    aria-sort="{{ $sortDirection === 'asc' ? 'ascending' : 'descending' }}"
+                                @endif
+                            >
+                                <div class="flex flex-col gap-1">
+                                    <span>Stats</span>
+                                    <div class="flex items-center gap-2 text-[10px] font-medium normal-case tracking-normal">
+                                        <a
+                                            href="{{ $sortUrl('reactions') }}"
+                                            @class([
+                                                'inline-flex items-center gap-0.5 transition hover:text-slate-900',
+                                                'font-semibold text-slate-900' => $activeSort === 'reactions',
+                                                'text-slate-500' => $activeSort !== 'reactions',
+                                            ])
+                                            title="Sort by reactions count ({{ $activeSort === 'reactions' && $sortDirection === 'desc' ? 'ascending' : 'descending' }})"
+                                        >
+                                            <span>Reactions</span>
+                                            @if ($activeSort === 'reactions')
+                                                <svg class="size-3 text-slate-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                                    @if ($sortDirection === 'asc')
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                                                    @else
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                                    @endif
+                                                </svg>
+                                            @endif
+                                        </a>
+                                    </div>
+                                </div>
+                            </th>
                             <th scope="col" class="px-4 py-3 font-semibold">Status</th>
-                            <th scope="col" class="px-4 py-3 font-semibold">Created</th>
+                            <th
+                                scope="col"
+                                class="px-4 py-3 font-semibold"
+                                @if ($activeSort === 'created_at')
+                                    aria-sort="{{ $sortDirection === 'asc' ? 'ascending' : 'descending' }}"
+                                @endif
+                            >
+                                <a
+                                    href="{{ $sortUrl('created_at') }}"
+                                    @class([
+                                        'inline-flex items-center gap-1 transition hover:text-slate-900',
+                                        'text-slate-900' => $activeSort === 'created_at',
+                                    ])
+                                    title="Sort by created date ({{ $activeSort === 'created_at' && $sortDirection === 'desc' ? 'ascending' : 'descending' }})"
+                                >
+                                    <span>Created</span>
+                                    @if ($activeSort === 'created_at')
+                                        <svg class="size-3.5 text-slate-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                            @if ($sortDirection === 'asc')
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                                            @else
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                            @endif
+                                        </svg>
+                                    @endif
+                                </a>
+                            </th>
                             <th scope="col" class="px-4 py-3 text-right font-semibold">Actions</th>
                         </tr>
                     </thead>
@@ -48,10 +120,17 @@
                                 <td class="px-4 py-3 text-slate-600">#{{ $reply->getKey() }}</td>
                                 <td class="max-w-xs px-4 py-3">
                                     <p class="text-slate-800">{{ Str::limit(strip_tags($reply->text), 120) }}</p>
-                                    <p class="mt-1 text-xs text-slate-500">{{ $reply->reactions_count }} {{ Str::plural('reaction', $reply->reactions_count) }}</p>
                                 </td>
                                 <td class="px-4 py-3">
                                     @include('comments-admin-panel::admin.partials.author', ['message' => $reply])
+                                </td>
+                                <td class="whitespace-nowrap px-4 py-3 text-xs text-slate-600">
+                                    <span class="inline-flex items-center gap-1.5 tabular-nums">
+                                        <svg class="size-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                                        </svg>
+                                        {{ number_format($reply->reactions_count) }} {{ Str::plural('reaction', $reply->reactions_count) }}
+                                    </span>
                                 </td>
                                 <td class="px-4 py-3">
                                     <span @class([

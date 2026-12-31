@@ -1,4 +1,5 @@
 @php
+    use Illuminate\Support\Carbon;
     use Illuminate\Support\Str;
 @endphp
 
@@ -38,10 +39,67 @@
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
                     <thead class="bg-slate-50/80 text-xs uppercase tracking-wider text-slate-500">
+                        @php
+                            $currentSort = ($sort ?? 'last_comment') === 'comments_count' ? 'comments_count' : 'last_comment';
+                            $sortDirection = ($direction ?? 'desc') === 'asc' ? 'asc' : 'desc';
+                            $commentsNextDirection = $currentSort === 'comments_count' && $sortDirection === 'desc' ? 'asc' : 'desc';
+                            $lastCommentNextDirection = $currentSort === 'last_comment' && $sortDirection === 'desc' ? 'asc' : 'desc';
+                        @endphp
                         <tr>
                             <th scope="col" class="px-5 py-3.5 font-semibold">Record</th>
                             <th scope="col" class="px-4 py-3.5 font-semibold">ID</th>
-                            <th scope="col" class="px-4 py-3.5 font-semibold">Comments</th>
+                            <th
+                                scope="col"
+                                class="px-4 py-3.5 font-semibold"
+                                aria-sort="{{ $currentSort === 'comments_count' ? ($sortDirection === 'asc' ? 'ascending' : 'descending') : 'none' }}"
+                            >
+                                <a
+                                    href="{{ route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'comments_count', 'direction' => $commentsNextDirection]) }}"
+                                    class="inline-flex items-center gap-1 transition hover:text-slate-900"
+                                    title="Sort by comments count ({{ $commentsNextDirection === 'asc' ? 'ascending' : 'descending' }})"
+                                >
+                                    <span>Comments</span>
+                                    @if ($currentSort === 'comments_count')
+                                        <svg class="size-3.5 text-slate-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                            @if ($sortDirection === 'asc')
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                                            @else
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                            @endif
+                                        </svg>
+                                    @else
+                                        <svg class="size-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+                                        </svg>
+                                    @endif
+                                </a>
+                            </th>
+                            <th
+                                scope="col"
+                                class="whitespace-nowrap px-4 py-3.5 font-semibold"
+                                aria-sort="{{ $currentSort === 'last_comment' ? ($sortDirection === 'asc' ? 'ascending' : 'descending') : 'none' }}"
+                            >
+                                <a
+                                    href="{{ route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'last_comment', 'direction' => $lastCommentNextDirection]) }}"
+                                    class="inline-flex items-center gap-1 transition hover:text-slate-900"
+                                    title="Sort by last comment timestamp ({{ $lastCommentNextDirection === 'asc' ? 'ascending' : 'descending' }})"
+                                >
+                                    <span>Last Comment</span>
+                                    @if ($currentSort === 'last_comment')
+                                        <svg class="size-3.5 text-slate-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                            @if ($sortDirection === 'asc')
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                                            @else
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                            @endif
+                                        </svg>
+                                    @else
+                                        <svg class="size-3.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+                                        </svg>
+                                    @endif
+                                </a>
+                            </th>
                             <th scope="col" class="px-5 py-3.5 text-right font-semibold">Actions</th>
                         </tr>
                     </thead>
@@ -49,6 +107,7 @@
                         @foreach ($records as $record)
                             @php
                                 $recordTitle = $record->title ?? $record->name ?? 'Record #'.$record->getKey();
+                                $lastCommentAt = $record->comments_max_created_at ? Carbon::parse($record->comments_max_created_at) : null;
                             @endphp
                             <tr class="group transition hover:bg-slate-50/80">
                                 <td class="px-5 py-4">
@@ -77,6 +136,17 @@
                                         {{ number_format($record->comments_count) }}
                                     </span>
                                 </td>
+                                <td class="whitespace-nowrap px-4 py-4 text-xs text-slate-600 tabular-nums">
+                                    @if ($lastCommentAt)
+                                        <time
+                                            datetime="{{ $lastCommentAt->toIso8601String() }}"
+                                            data-local-time
+                                            title="{{ $lastCommentAt->toDayDateTimeString() }}"
+                                        >{{ $lastCommentAt->format('M j, Y g:i A') }}</time>
+                                    @else
+                                        <span class="text-slate-400">&mdash;</span>
+                                    @endif
+                                </td>
                                 <td class="whitespace-nowrap px-5 py-4 text-right">
                                     <a
                                         href="{{ route('admin.models.comments.show', ['modelName' => $modelKey, 'id' => $record->getKey()]) }}"
@@ -94,6 +164,20 @@
                 </table>
             </div>
         </div>
+
+        <script>
+            document.querySelectorAll('time[data-local-time]').forEach((el) => {
+                const date = new Date(el.getAttribute('datetime'));
+                if (Number.isNaN(date.getTime())) {
+                    return;
+                }
+                el.textContent = new Intl.DateTimeFormat(undefined, {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                }).format(date);
+                el.title = date.toString();
+            });
+        </script>
     @else
         <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
             <span class="mx-auto grid size-11 place-items-center rounded-xl bg-slate-100 text-slate-400">

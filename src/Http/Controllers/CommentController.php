@@ -20,11 +20,23 @@ class CommentController extends Controller
         $record = $this->resolveCommentable($modelName, $id);
         $search = trim((string) $request->query('q', ''));
         $status = (string) $request->query('status', 'all');
+        $sort = match ($request->query('sort')) {
+            'replies', 'reactions', 'created_at' => $request->query('sort'),
+            default => 'created_at',
+        };
+        $direction = $request->query('direction') === 'asc' ? 'asc' : 'desc';
 
         $query = $record->comments()
             ->with('commenter')
-            ->withCount(['replies', 'reactions'])
-            ->latest();
+            ->withCount(['replies', 'reactions']);
+
+        if ($sort === 'replies') {
+            $query->orderBy('replies_count', $direction)->orderBy('id');
+        } elseif ($sort === 'reactions') {
+            $query->orderBy('reactions_count', $direction)->orderBy('id');
+        } else {
+            $query->orderBy('created_at', $direction)->orderBy('id');
+        }
 
         if ($search !== '') {
             $query->where('text', 'like', '%'.$search.'%');
@@ -45,6 +57,8 @@ class CommentController extends Controller
             'comments' => $query->get(),
             'search' => $search,
             'status' => $status,
+            'sort' => $sort,
+            'direction' => $direction,
         ]);
     }
 
