@@ -3,6 +3,8 @@
 namespace LakM\CommentsAdminPanel\Livewire\Admin;
 
 use Filament\Actions\Action;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Tables\Columns\TextColumn;
@@ -19,8 +21,9 @@ use LakM\CommentsAdminPanel\Repository;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
-class ModelList extends Component implements HasForms, HasTable
+class ModelList extends Component implements HasActions, HasForms, HasTable
 {
+    use InteractsWithActions;
     use InteractsWithTable;
     use InteractsWithForms;
 
