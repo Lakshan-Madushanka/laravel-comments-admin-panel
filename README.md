@@ -78,7 +78,11 @@ Then run the installer:
 php artisan commenter-admin-panel:install
 ```
 
-The installer publishes the configuration file and package assets, and runs the required Filament installation steps for tables and notifications.
+The installer publishes the configuration file and package assets, and displays the publish status for each. If the published assets directory already exists, it asks whether to overwrite it (existing files are kept when declined). To overwrite assets non-interactively, pass `--force`:
+
+```bash
+php artisan commenter-admin-panel:install --force
+```
 
 ### Optional: Publish views
 

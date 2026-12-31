@@ -3,63 +3,102 @@
 namespace LakM\CommentsAdminPanel\Console;
 
 use Illuminate\Console\Command;
-use Symfony\Component\Console\Helper\SymfonyQuestionHelper;
-use Symfony\Component\Console\Input\ArrayInput;
-use Symfony\Component\Console\Question\ConfirmationQuestion;
+use Illuminate\Support\Facades\File;
 
 class InstallCommand extends Command
 {
-    protected $signature = 'commenter-admin-panel:install';
+    protected const ASSETS_PATH = 'vendor/lakm/comments-admin-panel';
+
+    protected $signature = 'commenter-admin-panel:install
+                            {--force : Overwrite existing published assets without prompting}';
 
     protected $description = 'This will install the package';
 
-    public function handle(): void
+    public function handle(): int
     {
         $this->info("❤️ Commenter Admin Panel installer");
 
-        $this->publishConfigs();
-        $this->publishAssets();
+        $configStatus = $this->publishConfigs();
+        $assetsStatus = $this->publishAssets();
 
-        $this->showStatus();
+        $this->showStatus($configStatus, $assetsStatus);
         $this->askSupport();
+
+        return self::SUCCESS;
     }
 
-    private function publishConfigs(): void
+    private function publishConfigs(): PublishStatus
     {
+        if (File::exists(config_path('comments-admin-panel.php'))) {
+            return PublishStatus::Skipped;
+        }
+
         $this->callSilent('vendor:publish', ['--tag' => 'comments-admin-panel-config']);
+
+        return PublishStatus::Published;
     }
 
-    private function publishAssets(): void
+    private function publishAssets(): PublishStatus
     {
-        $this->callSilent('vendor:publish', ['--tag' => 'comments-admin-panel-assets']);
+        $assetsPath = public_path(self::ASSETS_PATH);
+
+        if (! File::isDirectory($assetsPath)) {
+            $this->callSilent('vendor:publish', ['--tag' => 'comments-admin-panel-assets']);
+
+            return PublishStatus::Published;
+        }
+
+        $overwrite = $this->option('force') || $this->confirm(
+            "The assets directory [{$this->displayPath($assetsPath)}] already exists. Overwrite it?",
+            false,
+        );
+
+        if (! $overwrite) {
+            return PublishStatus::Skipped;
+        }
+
+        $this->callSilent('vendor:publish', [
+            '--tag' => 'comments-admin-panel-assets',
+            '--force' => true,
+        ]);
+
+        return PublishStatus::Overwritten;
     }
 
-    private function showStatus(): void
+    private function showStatus(PublishStatus $configStatus, PublishStatus $assetsStatus): void
     {
         $this->newLine();
 
-        $this->info("✅  Config published");
-        $this->info("✅  Assets published");
+        $this->components->twoColumnDetail('Config', $configStatus->label());
+        $this->components->twoColumnDetail('Assets', $assetsStatus->label());
+
+        if ($assetsStatus === PublishStatus::Skipped) {
+            $this->warn('Assets were not overwritten. Re-run with --force to overwrite existing assets.');
+        }
 
         $this->newLine();
 
-        $this->info("Installation completed successfully");
+        $this->info('Installation completed successfully');
+    }
+
+    private function displayPath(string $path): string
+    {
+        $path = str_replace('\\', '/', $path);
+        $base = rtrim(str_replace('\\', '/', base_path()), '/').'/';
+
+        return str_starts_with($path, $base) ? substr($path, strlen($base)) : $path;
     }
 
     private function askSupport(): void
     {
         $this->newLine();
 
-        $wantsToSupport = (new SymfonyQuestionHelper())->ask(
-            new ArrayInput([]),
-            $this->output,
-            new ConfirmationQuestion(
-                '<options=bold>❤️ Wanna encourage us by starring it on GitHub?</>',
-                true,
-            )
+        $wantsToSupport = $this->confirm(
+            '<options=bold>❤️ Wanna encourage us by starring it on GitHub?</>',
+            true,
         );
 
-        $link = "https://github.com/Lakshan-Madushanka/laravel-comments-admin-panel";
+        $link = 'https://github.com/Lakshan-Madushanka/laravel-comments-admin-panel';
 
         if ($wantsToSupport === true) {
             if (PHP_OS_FAMILY == 'Darwin') {
