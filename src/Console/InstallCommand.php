@@ -31,8 +31,6 @@ class InstallCommand extends Command
 
     private function publishAssets(): void
     {
-        $this->callSilent('filament:install', ['--tables', '--no-interaction' => true]);
-        $this->callSilent('filament:install', ['--notifications', '--no-interaction' => true]);
         $this->callSilent('vendor:publish', ['--tag' => 'comments-admin-panel-assets']);
     }
 
