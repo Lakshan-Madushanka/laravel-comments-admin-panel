@@ -55,7 +55,10 @@
                             >
                                 <a
                                     href="{{ route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'comments_count', 'direction' => $commentsNextDirection]) }}"
-                                    class="inline-flex items-center gap-1 transition hover:text-slate-900"
+                                    @class([
+                                        'inline-flex items-center gap-1 transition hover:text-slate-900',
+                                        'font-bold text-slate-900' => $currentSort === 'comments_count',
+                                    ])
                                     title="Sort by comments count ({{ $commentsNextDirection === 'asc' ? 'ascending' : 'descending' }})"
                                 >
                                     <span>Comments</span>
@@ -81,7 +84,10 @@
                             >
                                 <a
                                     href="{{ route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'last_comment', 'direction' => $lastCommentNextDirection]) }}"
-                                    class="inline-flex items-center gap-1 transition hover:text-slate-900"
+                                    @class([
+                                        'inline-flex items-center gap-1 transition hover:text-slate-900',
+                                        'font-bold text-slate-900' => $currentSort === 'last_comment',
+                                    ])
                                     title="Sort by last comment timestamp ({{ $lastCommentNextDirection === 'asc' ? 'ascending' : 'descending' }})"
                                 >
                                     <span>Last Comment</span>
