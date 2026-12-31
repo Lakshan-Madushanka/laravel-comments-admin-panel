@@ -5,14 +5,6 @@ namespace LakM\CommentsAdminPanel;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use LakM\CommentsAdminPanel\Console\InstallCommand;
-use LakM\CommentsAdminPanel\Livewire\Admin\CommentForm;
-use LakM\CommentsAdminPanel\Livewire\Admin\CommentList;
-use LakM\CommentsAdminPanel\Livewire\Admin\Dashboard;
-use LakM\CommentsAdminPanel\Livewire\Admin\ModelList;
-use LakM\CommentsAdminPanel\Livewire\Admin\ReplyForm;
-use LakM\CommentsAdminPanel\Livewire\Admin\ReplyList;
-use LakM\CommentsAdminPanel\Livewire\Admin\Sidebar;
-use Livewire\Livewire;
 
 class CommentsAdminPanelServiceProvider extends ServiceProvider
 {
@@ -46,16 +38,8 @@ class CommentsAdminPanelServiceProvider extends ServiceProvider
 
     protected function setComponents(): void
     {
+        Blade::anonymousComponentPath(__DIR__ . '/../resources/views/components', 'comments-admin-panel');
         Blade::componentNamespace('LakM\\Comments\\AdminPanel\\Views\\Components', 'comments-admin-panel');
-
-        Livewire::component('comments-admin-sidebar', Sidebar::class);
-        Livewire::component('comments-model-list', ModelList::class);
-        Livewire::component('comments-admin-list', CommentList::class);
-        Livewire::component('comments-admin-reply-list', ReplyList::class);
-
-        Livewire::component('comments-dashboard', Dashboard::class);
-        Livewire::component('admin-comment-form', CommentForm::class);
-        Livewire::component('comments-admin-replies-edit-form', ReplyForm::class);
     }
 
     protected function setBladeDirectives(): void

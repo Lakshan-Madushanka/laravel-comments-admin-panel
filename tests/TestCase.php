@@ -4,7 +4,6 @@ namespace LakM\CommentsAdminPanel\Tests;
 
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
 use BladeUI\Icons\BladeIconsServiceProvider;
-use Filament\Notifications\NotificationsServiceProvider;
 use Illuminate\Database\Schema\Blueprint;
 use LakM\Commenter\CommenterServiceProvider;
 use LakM\CommentsAdminPanel\CommentsAdminPanelServiceProvider;
@@ -58,7 +57,6 @@ abstract class TestCase extends \Orchestra\Testbench\TestCase
         return [
             CommenterServiceProvider::class,
             LivewireServiceProvider::class,
-            NotificationsServiceProvider::class,
             CommentsAdminPanelServiceProvider::class,
             BladeIconsServiceProvider::class,
             BladeHeroiconsServiceProvider::class,
