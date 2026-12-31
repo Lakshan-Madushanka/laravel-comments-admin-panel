@@ -34,6 +34,9 @@
         "pestphp/pest-plugin-laravel": "^4.0",
         "pestphp/pest-plugin-livewire": "^4.1"
     },
+    "conflict": {
+        "php": ">=8.3.0 <8.3.38 || >=8.4.0 <8.4.29 || >=8.5.0 <8.5.14 || 8.6.0"
+    },
     "autoload": {
         "psr-4": {
             "LakM\\CommentsAdminPanel\\": "src/"
