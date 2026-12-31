@@ -69,7 +69,7 @@
                                             ])
                                             title="Sort by reactions count ({{ $activeSort === 'reactions' && $sortDirection === 'desc' ? 'ascending' : 'descending' }})"
                                         >
-                                            <span>Reactions</span>
+                                            <span>💥</span>
                                             @if ($activeSort === 'reactions')
                                                 <svg class="size-3 text-slate-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                                                     @if ($sortDirection === 'asc')

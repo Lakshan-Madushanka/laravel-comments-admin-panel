@@ -132,7 +132,7 @@
                             >
                                 <div class="flex flex-col gap-1">
                                     <span>Stats</span>
-                                    <div class="flex items-center gap-2 text-[10px] font-medium normal-case tracking-normal">
+                                    <div class="flex items-center gap-1 text-[10px] font-medium normal-case tracking-normal">
                                         <a
                                             href="{{ $sortUrl('replies') }}"
                                             @class([
@@ -142,7 +142,7 @@
                                             ])
                                             title="Sort by replies count ({{ $activeSort === 'replies' && $sortDirection === 'desc' ? 'ascending' : 'descending' }})"
                                         >
-                                            <span>Replies</span>
+                                            <span>🗨</span>
                                             @if ($activeSort === 'replies')
                                                 <svg class="size-3 text-slate-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                                                     @if ($sortDirection === 'asc')
@@ -163,7 +163,7 @@
                                             ])
                                             title="Sort by reactions count ({{ $activeSort === 'reactions' && $sortDirection === 'desc' ? 'ascending' : 'descending' }})"
                                         >
-                                            <span>Reactions</span>
+                                            <span>💥</span>
                                             @if ($activeSort === 'reactions')
                                                 <svg class="size-3 text-slate-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                                                     @if ($sortDirection === 'asc')
