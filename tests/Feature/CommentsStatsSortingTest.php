@@ -89,7 +89,7 @@ it('sorts comments by replies_count descending when sort=replies', function () {
             'id' => $post->getKey(),
             'sort' => 'replies',
             'direction' => 'asc',
-        ]), false);
+        ]));
 
     $orderedIds = $response->viewData('comments')->pluck('id')->all();
 
@@ -126,7 +126,7 @@ it('sorts comments by replies_count ascending when sort=replies and direction=as
             'id' => $post->getKey(),
             'sort' => 'replies',
             'direction' => 'desc',
-        ]), false);
+        ]));
 
     $orderedIds = $response->viewData('comments')->pluck('id')->all();
 
@@ -162,7 +162,7 @@ it('sorts comments by reactions_count descending when sort=reactions', function 
             'id' => $post->getKey(),
             'sort' => 'reactions',
             'direction' => 'asc',
-        ]), false);
+        ]));
 
     $orderedIds = $response->viewData('comments')->pluck('id')->all();
 
@@ -199,7 +199,7 @@ it('sorts comments by reactions_count ascending when sort=reactions and directio
             'id' => $post->getKey(),
             'sort' => 'reactions',
             'direction' => 'desc',
-        ]), false);
+        ]));
 
     $orderedIds = $response->viewData('comments')->pluck('id')->all();
 
@@ -236,7 +236,7 @@ it('sorts comments by created_at descending by default', function () {
             'id' => $post->getKey(),
             'sort' => 'created_at',
             'direction' => 'asc',
-        ]), false);
+        ]));
 
     expect($response->viewData('comments')->pluck('id')->all())->toBe([
         $newest->id,
@@ -272,7 +272,7 @@ it('sorts comments by created_at ascending when sort=created_at and direction=as
             'id' => $post->getKey(),
             'sort' => 'created_at',
             'direction' => 'desc',
-        ]), false);
+        ]));
 
     expect($response->viewData('comments')->pluck('id')->all())->toBe([
         $oldest->id,
@@ -344,7 +344,7 @@ it('preserves search and status filters when sorting comments', function () {
             'status' => 'approved',
             'sort' => 'replies',
             'direction' => 'asc',
-        ]), false);
+        ]));
 
     expect($response->viewData('comments')->pluck('id')->all())->toBe([
         $highApproved->id,

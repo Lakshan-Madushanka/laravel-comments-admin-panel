@@ -81,7 +81,7 @@ it('sorts replies by reactions_count descending when sort=reactions', function (
             'comment' => $comment->getKey(),
             'sort' => 'reactions',
             'direction' => 'asc',
-        ]), false);
+        ]));
 
     $orderedIds = $response->viewData('replies')->pluck('id')->all();
 
@@ -122,7 +122,7 @@ it('sorts replies by reactions_count ascending when sort=reactions and direction
             'comment' => $comment->getKey(),
             'sort' => 'reactions',
             'direction' => 'desc',
-        ]), false);
+        ]));
 
     $orderedIds = $response->viewData('replies')->pluck('id')->all();
 
@@ -163,7 +163,7 @@ it('sorts replies by created_at descending by default', function () {
             'comment' => $comment->getKey(),
             'sort' => 'created_at',
             'direction' => 'asc',
-        ]), false);
+        ]));
 
     expect($response->viewData('replies')->pluck('id')->all())->toBe([
         $newest->id,
@@ -203,7 +203,7 @@ it('sorts replies by created_at ascending when sort=created_at and direction=asc
             'comment' => $comment->getKey(),
             'sort' => 'created_at',
             'direction' => 'desc',
-        ]), false);
+        ]));
 
     expect($response->viewData('replies')->pluck('id')->all())->toBe([
         $oldest->id,

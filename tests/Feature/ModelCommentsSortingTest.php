@@ -61,7 +61,7 @@ it('sorts records by last comment timestamp descending by default and renders lo
         ->assertViewHas('sort', 'last_comment')
         ->assertViewHas('direction', 'desc')
         ->assertSee('aria-sort="descending"', false)
-        ->assertSee(route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'last_comment', 'direction' => 'asc']), false)
+        ->assertSee(route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'last_comment', 'direction' => 'asc']))
         ->assertSee('data-local-time', false)
         ->assertSee('datetime="'.Carbon::parse('2026-05-20 14:30:00', 'UTC')->toIso8601String().'"', false)
         ->assertSee('&mdash;', false);
@@ -88,7 +88,7 @@ it('sorts records by last comment timestamp ascending when direction=asc', funct
         ->assertViewHas('sort', 'last_comment')
         ->assertViewHas('direction', 'asc')
         ->assertSee('aria-sort="ascending"', false)
-        ->assertSee(route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'last_comment', 'direction' => 'desc']), false);
+        ->assertSee(route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'last_comment', 'direction' => 'desc']));
 
     $orderedIds = $response->viewData('records')->pluck('id')->all();
 
@@ -113,7 +113,7 @@ it('sorts records by comments_count descending when sort=comments_count', functi
         ->assertViewHas('sort', 'comments_count')
         ->assertViewHas('direction', 'desc')
         ->assertSee('aria-sort="descending"', false)
-        ->assertSee(route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'comments_count', 'direction' => 'asc']), false);
+        ->assertSee(route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'comments_count', 'direction' => 'asc']));
 
     $orderedIds = $response->viewData('records')->pluck('id')->all();
 
@@ -139,7 +139,7 @@ it('sorts records by comments_count ascending when sort=comments_count and direc
         ->assertViewHas('sort', 'comments_count')
         ->assertViewHas('direction', 'asc')
         ->assertSee('aria-sort="ascending"', false)
-        ->assertSee(route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'comments_count', 'direction' => 'desc']), false);
+        ->assertSee(route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'comments_count', 'direction' => 'desc']));
 
     $orderedIds = $response->viewData('records')->pluck('id')->all();
 
