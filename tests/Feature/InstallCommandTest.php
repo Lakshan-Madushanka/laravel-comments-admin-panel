@@ -26,12 +26,12 @@ it('publishes config and assets on a fresh install', function () {
         ->assertExitCode(0);
 
     expect(File::exists($this->configFile))->toBeTrue()
-        ->and(File::exists($this->assetsPath.DIRECTORY_SEPARATOR.'build'.DIRECTORY_SEPARATOR.'manifest.json'))->toBeTrue();
+        ->and(File::exists($this->assetsPath . DIRECTORY_SEPARATOR . 'build' . DIRECTORY_SEPARATOR . 'manifest.json'))->toBeTrue();
 });
 
 it('asks before overwriting existing assets and reports skipped when declined', function () {
     File::ensureDirectoryExists($this->assetsPath);
-    File::put($this->assetsPath.DIRECTORY_SEPARATOR.'custom.txt', 'keep me');
+    File::put($this->assetsPath . DIRECTORY_SEPARATOR . 'custom.txt', 'keep me');
 
     artisan('commenter-admin-panel:install')
         ->expectsConfirmation(
@@ -42,14 +42,14 @@ it('asks before overwriting existing assets and reports skipped when declined', 
         ->expectsOutputToContain('SKIPPED')
         ->assertExitCode(0);
 
-    expect(File::get($this->assetsPath.DIRECTORY_SEPARATOR.'custom.txt'))->toBe('keep me')
-        ->and(File::exists($this->assetsPath.DIRECTORY_SEPARATOR.'build'.DIRECTORY_SEPARATOR.'manifest.json'))->toBeFalse()
+    expect(File::get($this->assetsPath . DIRECTORY_SEPARATOR . 'custom.txt'))->toBe('keep me')
+        ->and(File::exists($this->assetsPath . DIRECTORY_SEPARATOR . 'build' . DIRECTORY_SEPARATOR . 'manifest.json'))->toBeFalse()
         ->and(File::exists($this->configFile))->toBeTrue();
 });
 
 it('overwrites existing assets when the user agrees', function () {
-    File::ensureDirectoryExists($this->assetsPath.DIRECTORY_SEPARATOR.'build');
-    File::put($this->assetsPath.DIRECTORY_SEPARATOR.'build'.DIRECTORY_SEPARATOR.'manifest.json', 'old manifest');
+    File::ensureDirectoryExists($this->assetsPath . DIRECTORY_SEPARATOR . 'build');
+    File::put($this->assetsPath . DIRECTORY_SEPARATOR . 'build' . DIRECTORY_SEPARATOR . 'manifest.json', 'old manifest');
 
     artisan('commenter-admin-panel:install')
         ->expectsConfirmation(
@@ -60,21 +60,21 @@ it('overwrites existing assets when the user agrees', function () {
         ->expectsOutputToContain('OVERWRITTEN')
         ->assertExitCode(0);
 
-    expect(File::get($this->assetsPath.DIRECTORY_SEPARATOR.'build'.DIRECTORY_SEPARATOR.'manifest.json'))
-        ->toBe(File::get(__DIR__.'/../../public/vendor/lakm/comments-admin-panel/build/manifest.json'));
+    expect(File::get($this->assetsPath . DIRECTORY_SEPARATOR . 'build' . DIRECTORY_SEPARATOR . 'manifest.json'))
+        ->toBe(File::get(__DIR__ . '/../../public/vendor/lakm/comments-admin-panel/build/manifest.json'));
 });
 
 it('overwrites existing assets without prompting when force is passed', function () {
-    File::ensureDirectoryExists($this->assetsPath.DIRECTORY_SEPARATOR.'build');
-    File::put($this->assetsPath.DIRECTORY_SEPARATOR.'build'.DIRECTORY_SEPARATOR.'manifest.json', 'old manifest');
+    File::ensureDirectoryExists($this->assetsPath . DIRECTORY_SEPARATOR . 'build');
+    File::put($this->assetsPath . DIRECTORY_SEPARATOR . 'build' . DIRECTORY_SEPARATOR . 'manifest.json', 'old manifest');
 
     artisan('commenter-admin-panel:install', ['--force' => true])
         ->expectsConfirmation('<options=bold>❤️ Wanna encourage us by starring it on GitHub?</>', 'no')
         ->expectsOutputToContain('OVERWRITTEN')
         ->assertExitCode(0);
 
-    expect(File::get($this->assetsPath.DIRECTORY_SEPARATOR.'build'.DIRECTORY_SEPARATOR.'manifest.json'))
-        ->toBe(File::get(__DIR__.'/../../public/vendor/lakm/comments-admin-panel/build/manifest.json'));
+    expect(File::get($this->assetsPath . DIRECTORY_SEPARATOR . 'build' . DIRECTORY_SEPARATOR . 'manifest.json'))
+        ->toBe(File::get(__DIR__ . '/../../public/vendor/lakm/comments-admin-panel/build/manifest.json'));
 });
 
 it('reports config as skipped when the config file already exists', function () {
@@ -87,5 +87,5 @@ it('reports config as skipped when the config file already exists', function () 
         ->assertExitCode(0);
 
     expect(File::get($this->configFile))->toBe('<?php return ["enabled" => true];')
-        ->and(File::exists($this->assetsPath.DIRECTORY_SEPARATOR.'build'.DIRECTORY_SEPARATOR.'manifest.json'))->toBeTrue();
+        ->and(File::exists($this->assetsPath . DIRECTORY_SEPARATOR . 'build' . DIRECTORY_SEPARATOR . 'manifest.json'))->toBeTrue();
 });

@@ -11,7 +11,7 @@ use function Pest\Laravel\get;
 beforeEach(function () {
     actAsAuth();
 
-    if (! Schema::hasTable('posts')) {
+    if (!Schema::hasTable('posts')) {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
             $table->string('title');
@@ -63,7 +63,7 @@ it('sorts records by last comment timestamp descending by default and renders lo
         ->assertSee('aria-sort="descending"', false)
         ->assertSee(route('admin.models.comments.index', ['name' => $modelKey, 'sort' => 'last_comment', 'direction' => 'asc']))
         ->assertSee('data-local-time', false)
-        ->assertSee('datetime="'.Carbon::parse('2026-05-20 14:30:00', 'UTC')->toIso8601String().'"', false)
+        ->assertSee('datetime="' . Carbon::parse('2026-05-20 14:30:00', 'UTC')->toIso8601String() . '"', false)
         ->assertSee('&mdash;', false);
 
     $orderedIds = $response->viewData('records')->pluck('id')->all();
