@@ -37,12 +37,14 @@ class ReplyController extends Controller
             $query->orderBy('created_at', $direction)->orderBy('id');
         }
 
+        $perPage = max(1, (int) config('comments-admin-panel.per_page', 15));
+
         return view('comments-admin-panel::admin.replies.index', [
             'modelKey' => $modelName,
             'modelLabel' => CommentableModels::labelFor($record::class),
             'record' => $record,
             'comment' => $comment,
-            'replies' => $query->get(),
+            'replies' => $query->paginate($perPage)->withQueryString(),
             'sort' => $sort,
             'direction' => $direction,
         ]);

@@ -20,12 +20,15 @@ class ModelCommentController extends Controller
             default => 'comments_max_created_at',
         };
 
+        $perPage = max(1, (int) config('comments-admin-panel.per_page', 15));
+
         $records = $class::query()
             ->withCount('comments')
             ->withMax('comments', 'created_at')
             ->orderBy($sortColumn, $direction)
             ->orderBy('id')
-            ->get();
+            ->paginate($perPage)
+            ->withQueryString();
 
         return view('comments-admin-panel::admin.model-comments', [
             'modelKey' => $name,

@@ -18,4 +18,9 @@ return [
      * Keep empty to use models auto-discovery
      */
     'commentable_models' => [],
+
+    /**
+     * Number of items displayed per page across all admin tables.
+     */
+    'per_page' => 2,
 ];

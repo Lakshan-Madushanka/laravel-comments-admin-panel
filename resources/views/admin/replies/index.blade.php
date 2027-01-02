@@ -182,6 +182,12 @@
                     </tbody>
                 </table>
             </div>
+
+            @if ($replies->hasPages())
+                <div class="border-t border-slate-200 bg-slate-50/50 px-4 py-3">
+                    {{ $replies->links('comments-admin-panel::admin.partials.pagination') }}
+                </div>
+            @endif
         </div>
     @else
         <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">

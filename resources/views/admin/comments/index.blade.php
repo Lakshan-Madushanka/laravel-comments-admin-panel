@@ -39,7 +39,7 @@
             <div class="flex flex-wrap items-center gap-2.5">
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Comments on {{ $recordTitle }}</h1>
                 <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-slate-700">
-                    {{ number_format($comments->count()) }} {{ Str::plural('result', $comments->count()) }}
+                    {{ number_format($comments->total()) }} {{ Str::plural('result', $comments->total()) }}
                 </span>
             </div>
             <p class="mt-1.5 text-sm text-slate-600">
@@ -334,6 +334,12 @@
                     </tbody>
                 </table>
             </div>
+
+            @if ($comments->hasPages())
+                <div class="border-t border-slate-200 bg-slate-50/50 px-5 py-3">
+                    {{ $comments->links('comments-admin-panel::admin.partials.pagination') }}
+                </div>
+            @endif
         </div>
     @else
         <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">

@@ -50,11 +50,13 @@ class CommentController extends Controller
             $query->where('is_pinned', true);
         }
 
+        $perPage = max(1, (int) config('comments-admin-panel.per_page', 15));
+
         return view('comments-admin-panel::admin.comments.index', [
             'modelKey' => $modelName,
             'modelLabel' => CommentableModels::labelFor($record::class),
             'record' => $record,
-            'comments' => $query->get(),
+            'comments' => $query->paginate($perPage)->withQueryString(),
             'search' => $search,
             'status' => $status,
             'sort' => $sort,

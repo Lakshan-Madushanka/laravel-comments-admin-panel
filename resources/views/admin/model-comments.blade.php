@@ -17,7 +17,7 @@
             <div class="flex flex-wrap items-center gap-2.5">
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{{ $modelLabel }}</h1>
                 <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-slate-700">
-                    {{ number_format($records->count()) }} {{ Str::plural('record', $records->count()) }}
+                    {{ number_format($records->total()) }} {{ Str::plural('record', $records->total()) }}
                 </span>
             </div>
             <p class="mt-1.5 text-sm text-slate-600">Select a record below to moderate its comments and replies.</p>
@@ -169,6 +169,12 @@
                     </tbody>
                 </table>
             </div>
+
+            @if ($records->hasPages())
+                <div class="border-t border-slate-200 bg-slate-50/50 px-5 py-3">
+                    {{ $records->links('comments-admin-panel::admin.partials.pagination') }}
+                </div>
+            @endif
         </div>
 
         <script>
