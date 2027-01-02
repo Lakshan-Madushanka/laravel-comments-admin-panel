@@ -43,13 +43,12 @@ Commenter Admin Panel is the companion package for [Commenter](https://github.co
 
 ### Screenshots
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/c89a2947-2b26-42d1-96ad-2d8a3948892b" alt="Commenter Admin Panel dashboard" width="100%">
-  <br><br>
-  <img src="https://github.com/user-attachments/assets/75870ac1-c7bc-4985-8f56-897b453ea903" alt="Comment list" width="100%">
-  <br><br>
-  <img src="https://github.com/user-attachments/assets/edd5be2d-c237-4226-bcd6-5f496cba5438" alt="Comment edit form" width="100%">
-</p>
+<div>
+    <img src="art/screenshot_1.png" alt="dashboard" width="100%">
+    <img src="art/screenshot_2.png" alt="comment models" width="100%">
+    <img src="art/screenshot_3.png" alt="comments" width="100%">
+    <img src="art/screenshot_4.png" alt="replies" width="100%">
+</div>
 
 ## Requirements
 

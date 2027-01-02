@@ -1,0 +1,41 @@
+name: Build Assets
+
+on:
+  push:
+    paths:
+      - 'resources/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Clear existing assets and build
+        run: |
+          rm -rf public/vendor/lakm/comments-admin-panel
+          npm run build
+
+      - name: Commit built assets
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          branch: ${{ github.ref_name }}
+          commit_message: Build assets
+          file_pattern: public/vendor/lakm/comments-admin-panel
