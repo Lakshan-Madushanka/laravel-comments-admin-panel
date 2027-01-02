@@ -9,6 +9,7 @@
 [Description](#description) |
 [Requirements](#requirements) |
 [Installation](#installation) |
+[Upgrading](UPGRADE.md) |
 [Usage](#usage) |
 [Configuration](#configuration) |
 [Authorization](#authorization) |
@@ -64,6 +65,9 @@ Commenter Admin Panel is the companion package for [Commenter](https://github.co
 > Composer requires a current PHP 8.3+ patch release. Older patch releases excluded by `composer.json` will not be installed.
 
 ## Installation
+
+> [!IMPORTANT]
+> Upgrading from 2.x? Version 3.0.0 contains breaking changes. Follow the [upgrade guide](UPGRADE.md).
 
 Install the package with Composer:
 

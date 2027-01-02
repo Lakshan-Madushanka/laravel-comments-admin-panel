@@ -1,5 +1,17 @@
 # Documentation of the changes
 
+## 3.0.0
+
+### Breaking Changes
+
+* Dropped Filament dependencies; the admin panel is now built with Livewire 4 and regular HTTP controllers.
+* Requires PHP `^8.3`, Laravel `^11.0|^12.0|^13.0`, and Livewire `^4.0`.
+* Removed all `LakM\CommentsAdminPanel\Livewire\Admin\*` components and their Livewire aliases.
+* Replaced all Livewire admin views with controller-driven Blade views; published views must be republished.
+* Installer no longer runs `filament:install`, prompts before overwriting existing assets, and supports `--force`.
+
+See [UPGRADE.md](UPGRADE.md) for step-by-step upgrade instructions.
+
 ## 2.0.4 - 2025-08-01
 
 ### What's Changed
