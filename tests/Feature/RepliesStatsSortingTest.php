@@ -13,7 +13,7 @@ use function Pest\Laravel\get;
 beforeEach(function () {
     $this->user = actAsAuth();
 
-    if (! Schema::hasTable('posts')) {
+    if (!Schema::hasTable('posts')) {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
             $table->string('title');
@@ -21,7 +21,7 @@ beforeEach(function () {
         });
     }
 
-    if (! Schema::hasTable('reactions')) {
+    if (!Schema::hasTable('reactions')) {
         Schema::create('reactions', function (Blueprint $table) {
             $table->id();
             $table->morphs('owner');

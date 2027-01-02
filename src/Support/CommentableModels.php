@@ -38,7 +38,7 @@ class CommentableModels
     {
         $models = self::all();
 
-        if (! isset($models[$key])) {
+        if (!isset($models[$key])) {
             abort(404);
         }
 
@@ -55,7 +55,7 @@ class CommentableModels
         $class = self::resolveClass($key);
 
         /** @var Model&CommentableContract $model */
-        $model = new $class;
+        $model = new $class();
 
         return $model;
     }
@@ -65,7 +65,7 @@ class CommentableModels
      */
     public static function keyFor(string $class, string $modelNamespace = 'App\\Models\\'): string
     {
-        $namespace = Str::endsWith($modelNamespace, '\\') ? $modelNamespace : $modelNamespace.'\\';
+        $namespace = Str::endsWith($modelNamespace, '\\') ? $modelNamespace : $modelNamespace . '\\';
         $relative = Str::after($class, $namespace);
 
         return Str::of($relative)->replace('\\', '')->kebab()->plural()->value();
@@ -92,7 +92,7 @@ class CommentableModels
             $classes = [];
 
             foreach ($configured as $class) {
-                if (! is_string($class) || ! class_exists($class)) {
+                if (!is_string($class) || !class_exists($class)) {
                     continue;
                 }
 
@@ -107,12 +107,12 @@ class CommentableModels
 
         $modelsPath = $modelPath ?: app_path('Models');
 
-        if (! is_dir($modelsPath)) {
+        if (!is_dir($modelsPath)) {
             return [];
         }
 
         $namespacePrefix = $modelNamespace ?: 'App\\Models\\';
-        if (! Str::endsWith($namespacePrefix, '\\')) {
+        if (!Str::endsWith($namespacePrefix, '\\')) {
             $namespacePrefix .= '\\';
         }
 
@@ -126,25 +126,25 @@ class CommentableModels
 
         /** @var SplFileInfo $file */
         foreach ($iterator as $file) {
-            if (! $file->isFile() || $file->getExtension() !== 'php') {
+            if (!$file->isFile() || $file->getExtension() !== 'php') {
                 continue;
             }
 
             $relativePath = Str::of($file->getPathname())
-                ->after($modelsPath.DIRECTORY_SEPARATOR)
+                ->after($modelsPath . DIRECTORY_SEPARATOR)
                 ->beforeLast('.php')
                 ->replace(DIRECTORY_SEPARATOR, '\\')
                 ->value();
 
             $class = $modelPath
-                ? $rootNamespace.Str::of($file->getPathname())
+                ? $rootNamespace . Str::of($file->getPathname())
                     ->after(app_path())
                     ->beforeLast('.php')
                     ->replace(DIRECTORY_SEPARATOR, '\\')
                     ->value()
-                : $namespacePrefix.$relativePath;
+                : $namespacePrefix . $relativePath;
 
-            if (! class_exists($class)) {
+            if (!class_exists($class)) {
                 continue;
             }
 

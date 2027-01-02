@@ -39,7 +39,7 @@ class CommentController extends Controller
         }
 
         if ($search !== '') {
-            $query->where('text', 'like', '%'.$search.'%');
+            $query->where('text', 'like', '%' . $search . '%');
         }
 
         if ($status === 'approved') {
@@ -116,7 +116,7 @@ class CommentController extends Controller
         $record = $this->resolveCommentable($modelName, $modelId);
         $this->ensureCommentBelongsTo($comment, $record);
 
-        $comment->approved = ! $comment->approved;
+        $comment->approved = !$comment->approved;
         $comment->save();
 
         return back()->with('status', $comment->approved ? 'Comment approved.' : 'Comment unapproved.');
@@ -127,7 +127,7 @@ class CommentController extends Controller
         $record = $this->resolveCommentable($modelName, $modelId);
         $this->ensureCommentBelongsTo($comment, $record);
 
-        $pinning = ! $comment->is_pinned;
+        $pinning = !$comment->is_pinned;
 
         if ($pinning) {
             $record->comments()->update(['is_pinned' => false]);

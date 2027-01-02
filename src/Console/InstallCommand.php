@@ -42,7 +42,7 @@ class InstallCommand extends Command
     {
         $assetsPath = public_path(self::ASSETS_PATH);
 
-        if (! File::isDirectory($assetsPath)) {
+        if (!File::isDirectory($assetsPath)) {
             $this->callSilent('vendor:publish', ['--tag' => 'comments-admin-panel-assets']);
 
             return PublishStatus::Published;
@@ -53,7 +53,7 @@ class InstallCommand extends Command
             false,
         );
 
-        if (! $overwrite) {
+        if (!$overwrite) {
             return PublishStatus::Skipped;
         }
 
@@ -84,7 +84,7 @@ class InstallCommand extends Command
     private function displayPath(string $path): string
     {
         $path = str_replace('\\', '/', $path);
-        $base = rtrim(str_replace('\\', '/', base_path()), '/').'/';
+        $base = rtrim(str_replace('\\', '/', base_path()), '/') . '/';
 
         return str_starts_with($path, $base) ? substr($path, strlen($base)) : $path;
     }

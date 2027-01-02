@@ -115,7 +115,7 @@ class ReplyController extends Controller
         $this->ensureCommentBelongsTo($comment, $record);
         $this->ensureReplyBelongsTo($reply, $comment);
 
-        $reply->approved = ! $reply->approved;
+        $reply->approved = !$reply->approved;
         $reply->save();
 
         return back()->with('status', $reply->approved ? 'Reply approved.' : 'Reply unapproved.');

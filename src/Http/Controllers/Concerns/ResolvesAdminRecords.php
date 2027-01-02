@@ -18,7 +18,7 @@ trait ResolvesAdminRecords
         $class = CommentableModels::resolveClass($modelKey);
         $record = $class::query()->find($id);
 
-        if (! $record instanceof Model) {
+        if (!$record instanceof Model) {
             abort(404);
         }
 
